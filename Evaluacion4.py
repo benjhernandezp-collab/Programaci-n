@@ -96,3 +96,71 @@ def eliminar_tarea(lista_tareas):
         print(f"Tarea en posición {posicion} eliminada correctamente.")
     else:
         print(f"La tarea '{descripcion}' no se encuentra registrada.")
+
+
+def actualizar_estado(lista_tareas):
+    for tarea in lista_tareas:
+        if tarea["prioridad"] >= 5:
+            tarea["completada"] = True
+        else:
+            tarea["completada"] = False
+
+
+def mostrar_tareas(lista_tareas):
+    actualizar_estado(lista_tareas)
+    print("\n=== LISTA DE TAREAS ===")
+
+    if len(lista_tareas) == 0:
+        print("No hay tareas registradas.")
+        return
+
+    for tarea in lista_tareas:
+        estado = "COMPLETADA" if tarea["completada"] else "PENDIENTE"
+        print(f"Descripción: {tarea['descripcion']}")
+        print(f"Prioridad: {tarea['prioridad']}")
+        print(f"Tiempo estimado: {tarea['tiempo_estimado']}")
+        print(f"Estado: {estado}")
+        print("********************************************")
+
+
+def main():
+    tareas = []
+
+    while True:
+        mostrar_menu()
+        opcion = leer_opcion()
+
+        if opcion == 1:
+            agregar_tarea(tareas)
+        elif opcion == 2:
+            print("\n--- Buscar tarea ---")
+            descripcion = input("Ingrese la descripción de la tarea a buscar: ")
+            posicion = buscar_tarea(tareas, descripcion)
+            if posicion != -1:
+                tarea = tareas[posicion]
+                estado = "COMPLETADA" if tarea["completada"] else "PENDIENTE"
+                print(f"Tarea encontrada en la posición {posicion}:")
+                print(f"Descripción: {tarea['descripcion']}")
+                print(f"Prioridad: {tarea['prioridad']}")
+                print(f"Tiempo estimado: {tarea['tiempo_estimado']}")
+                print(f"Estado: {estado}")
+            else:
+                print(f"La tarea '{descripcion}' no se encuentra registrada.")
+        elif opcion == 3:
+            eliminar_tarea(tareas)
+        elif opcion == 4:
+            actualizar_estado(tareas)
+            print("Estados actualizados según la prioridad de cada tarea.")
+        elif opcion == 5:
+            mostrar_tareas(tareas)
+        elif opcion == 6:
+            print("Gracias por usar el sistema. Vuelva Pronto")
+            break
+
+
+if __name__ == "__main__":
+    main()
+
+# Justificación de decisiones de diseño:
+# Elegí que buscar_tarea devuelva -1 cuando no encuentra coincidencia porque las listas parten en 0 y así no se confunde con un índice real, dejando que quien llama decida qué mensaje mostrar. 
+# También pasé la lista de tareas como parámetro a cada función en vez de usarla global para que quede claro qué modifica cada una y sea más fácil ordenar y probar el código.
